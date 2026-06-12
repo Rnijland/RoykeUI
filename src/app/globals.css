@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* RoykeUI — dark cinematic theme (dark by default) */
+  --background: oklch(0.13 0.01 270);
+  --foreground: oklch(0.96 0.005 270);
+  --card: oklch(0.17 0.012 270);
+  --card-foreground: oklch(0.96 0.005 270);
+  --popover: oklch(0.17 0.012 270);
+  --popover-foreground: oklch(0.96 0.005 270);
+  --primary: oklch(0.78 0.16 75);
+  --primary-foreground: oklch(0.15 0.02 75);
+  --secondary: oklch(0.22 0.015 270);
+  --secondary-foreground: oklch(0.96 0.005 270);
+  --muted: oklch(0.22 0.015 270);
+  --muted-foreground: oklch(0.68 0.01 270);
+  --accent: oklch(0.24 0.02 270);
+  --accent-foreground: oklch(0.96 0.005 270);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.96 0.005 270);
+  --border: oklch(0.28 0.012 270);
+  --input: oklch(0.28 0.012 270);
+  --ring: oklch(0.78 0.16 75);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis / GSAP own the scroll — never smooth natively */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ------------------------------------------------------------------ */
+/* CSS scroll-driven animations (demo 03) — progressive enhancement.  */
+/* Everything here is inert in browsers without animation-timeline.   */
+/* ------------------------------------------------------------------ */
+
+@keyframes royke-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes royke-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes royke-drift {
+  from {
+    transform: translateY(15%);
+  }
+  to {
+    transform: translateY(-15%);
+  }
+}
+
+@keyframes royke-slide-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  /* Page progress bar driven by the root scroller */
+  .sda-progress {
+    transform-origin: left;
+    animation: royke-grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Cards that rise in while crossing the viewport */
+  .sda-rise {
+    animation: royke-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+
+  /* Parallax image drift while its container is in view */
+  .sda-parallax {
+    animation: royke-drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  /* Horizontal gallery: the tall wrapper exposes a named view timeline that
+     the sticky inner track animates against. */
+  .sda-gallery {
+    view-timeline: --royke-gallery block;
+  }
+  .sda-horizontal {
+    animation: royke-slide-x linear both;
+    animation-timeline: --royke-gallery;
+    animation-range: contain 0% contain 100%;
+  }
+
+  /* Hide the "your browser doesn't support this" notice when it does */
+  .sda-unsupported {
+    display: none;
+  }
+}
+
+/* GSAP SplitText line masking */
+.split-line-mask {
+  overflow: hidden;
+}
+
+/* Seamless marquee track (content rendered twice, translate half) */
+@keyframes royke-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
