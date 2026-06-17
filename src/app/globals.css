@@ -170,3 +170,34 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Scoped LIGHT editorial theme for the law-firm showcase.            */
+/* Additive: overrides the dark token values only within the scope,   */
+/* leaving every other route on the default dark cinematic theme.     */
+/* Palette from the FOSRLAW "Modern International Counsel" brief.      */
+/* ------------------------------------------------------------------ */
+[data-theme="lawfirm"] {
+  --background: #f7f8fa; /* paper */
+  --foreground: #111827; /* ink */
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #0b5c9c; /* brand blue */
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #1f2937;
+  --muted: #eef2f7;
+  --muted-foreground: #4b5563;
+  --accent: #e8eef5;
+  --accent-foreground: #073b63;
+  --border: #d8dee6; /* line */
+  --input: #d8dee6;
+  --ring: #0b5c9c;
+
+  /* Brand extras consumed via arbitrary values in the demo / components. */
+  --brand-deep: #073b63;
+  --gold-proof: #b58a3b;
+  --teal-regulatory: #047c83;
+}

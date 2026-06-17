@@ -56,4 +56,12 @@ export const demos: DemoMeta[] = [
     tech: ["React Three Fiber", "drei ScrollControls", "three.js"],
     useFor: "Interactive product/3D moments that pre-rendered video can't do.",
   },
+  {
+    slug: "law-firm",
+    title: "Finished Sections",
+    tagline:
+      "Three content-ready sections — a cinematic hero, a practice-area bento grid, and a mix-blend text-mask statement — composed into a real law-firm landing.",
+    tech: ["CinematicHero", "BentoGrid", "TextMaskReveal"],
+    useFor: "Shipping production sections on client sites, not just motion mechanics.",
+  },
 ];
